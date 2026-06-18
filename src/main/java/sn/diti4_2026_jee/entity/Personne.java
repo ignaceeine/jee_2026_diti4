@@ -2,7 +2,7 @@ package sn.diti4_2026_jee.entity;
 
 import lombok.*;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 /*@Getter

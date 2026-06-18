@@ -3,6 +3,7 @@ package sn.diti4_2026_jee;
 import java.io.*;
 import java.util.List;
 
+import jakarta.inject.Inject;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.*;
@@ -13,7 +14,9 @@ import sn.diti4_2026_jee.service.PersonneService;
 
 @WebServlet(name = "helloServlet", value = "/personne")
 public class HelloServlet extends HttpServlet {
-    private static final IPersonne personneService = new PersonneService();
+    @Inject
+    private IPersonne personneService;
+    //private static final IPersonne personneService = new PersonneService();
 
     public void init() {
 

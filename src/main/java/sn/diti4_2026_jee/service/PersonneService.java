@@ -1,6 +1,9 @@
 package sn.diti4_2026_jee.service;
 
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.inject.Inject;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.transaction.Transactional;
 import sn.diti4_2026_jee.dao.PersonneRepository;
 import sn.diti4_2026_jee.dto.PersonneDTO;
 import sn.diti4_2026_jee.mapper.PersonneMapper;
@@ -8,8 +11,12 @@ import sn.diti4_2026_jee.entity.Personne;
 
 import java.util.List;
 
+@RequestScoped
+@Transactional
 public class PersonneService implements IPersonne {
-    private static final PersonneRepository personneRepository = new PersonneRepository();
+    @Inject
+    private PersonneRepository personneRepository;
+    //private static final PersonneRepository personneRepository = new PersonneRepository();
 
     @Override
     public void save(HttpServletRequest request) {
