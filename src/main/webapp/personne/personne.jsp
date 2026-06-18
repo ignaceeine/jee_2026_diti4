@@ -1,0 +1,39 @@
+
+<%@include file="../header.jsp" %>
+<%@page import="java.util.*, sn.diti4_2026_jee.entity.Personne" %>
+<%@ page import="sn.diti4_2026_jee.dto.PersonneDTO" %>
+
+<%
+    List<PersonneDTO> list = (List<PersonneDTO>) request.getAttribute("personnes");
+%>
+
+<div class="container">
+    <a href="?action=addPersonne" class="mt-5 btn btn-success">Ajouter</a>
+    <table border="1" width="90%" class="table table-striped mt-5">
+        <tr>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Prenom</th>
+            <th>Age</th>
+            <th>Options</th>
+        </tr>
+
+        <%
+            for(PersonneDTO p : list){
+        %>
+        <tr>
+            <td> <%=  p.getId()  %>   </td>
+            <td> <%=  p.getLastName()  %>    </td>
+            <td> <%=  p.getFirstName()  %>    </td>
+            <td> <%=  p.getAge()  %>    </td>
+            <td>
+                <a class="btn btn-danger"  href="?action=deletePersonne&&id=<%=  p.getId()  %>">Delete</a>
+                <a class="btn btn-primary" href="?action=updatePersonne&&id=<%=  p.getId()  %>">Update</a>
+            </td>
+        </tr>
+        <%
+            }
+        %>
+    </table>
+
+</div>
